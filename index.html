@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Memories - Alvira & Agus</title>
+  
+  <!-- Premium Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Design Tokens */
+    :root {
+      --color-primary: #1e352f;      /* Luxury Botanical Deep Olive */
+      --color-primary-dark: #12211d; /* Deep rich forest green */
+      --color-primary-light: #2c4740;
+      --color-accent: #c5a880;       /* Rich Champagne Gold */
+      --color-accent-light: #e6dac6;  /* Soft Warm Champagne Cream */
+      --color-accent-dark: #a88a62;   /* Muted Antique Gold */
+      --bg-vintage: #fbfaf8;         /* High-end matte wedding card ivory */
+      --bg-card: #ffffff;            /* Warm solid clean white */
+      --text-dark: #222a27;          /* Near black charcoal with forest hint */
+      --text-muted: #626e68;         /* Subdued sage slate */
+      
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Montserrat', sans-serif;
+      --font-cursive: 'Great Vibes', cursive;
+      
+      --shadow-premium: 0 12px 30px rgba(30, 53, 47, 0.04);
+      --shadow-active: 0 20px 40px rgba(30, 53, 47, 0.08);
+      --border-gold: 1px solid rgba(197, 168, 128, 0.3);
+      --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    /* Core Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: var(--bg-vintage);
+      color: var(--text-dark);
+      font-family: var(--font-serif);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbar Style */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-vintage);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-accent-light);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-accent-dark);
+    }
+
+    /* Page System */
+    .page {
+      display: none;
+      padding: 40px 20px;
+      width: 100%;
+      min-height: 100vh;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .page.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .wrap {
+      max-width: 1000px;
+      margin: auto;
+      width: 100%;
+    }
+    
+    .card-container-small {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .card-container-large {
+      max-width: 950px;
+      margin: auto;
+    }
+
+    /* Toast System */
+    .toast-container {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+      width: 90%;
+      max-width: 400px;
+    }
+    .toast {
+      background: rgba(30, 53, 47, 0.96);
+      color: var(--bg-vintage);
+      padding: 14px 24px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      border: 1px solid rgba(197, 168, 128, 0.35);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Button System */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border: 1.5px solid var(--color-primary);
+      border-radius: 30px;
+      background: transparent;
+      color: var(--color-primary);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      outline: none;
+      gap: 8px;
+    }
+    
+    .btn.fill {
+      background: var(--color-primary);
+      color: #ffffff;
+      border-color: var(--color-primary);
+    }
+    .btn.fill:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary-light);
+      box-shadow: 0 8px 20px rgba(30, 53, 47, 0.15);
+    }
+
+    .btn-luxury {
+      border: 1px solid var(--color-accent);
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      padding: 16px 36px;
+      box-shadow: 0 4px 15px rgba(30, 53, 47, 0.2);
+    }
+    .btn-luxury:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(30, 53, 47, 0.3);
+      border-color: var(--color-accent-light);
+    }
+    
+    .btn-shine {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-25deg);
+      transition: 0.75s;
+    }
+    .btn-luxury:hover .btn-shine {
+      left: 125%;
+      transition: 0.75s;
+    }
+
+    .btn-back {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border-color: rgba(197, 168, 128, 0.4);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      margin-bottom: 20px;
+      font-family: var(--font-sans);
+    }
+    .btn-back:hover {
+      background: rgba(197, 168, 128, 0.08);
+      color: var(--color-primary);
+      border-color: var(--color-accent);
+    }
+    .btn-back svg {
+      transition: var(--transition-smooth);
+    }
+    .btn-back:hover svg {
+      transform: translateX(-3px);
+    }
+
+    .btn-action {
+      flex: 1;
+      padding: 12px 20px;
+      border: 1px solid var(--color-accent-light);
+      background: var(--bg-card);
+      font-size: 13px;
+      color: var(--color-primary);
+    }
+    .btn-action:hover {
+      border-color: var(--color-accent);
+      background: var(--bg-vintage);
+      transform: translateY(-1px);
+    }
+    .btn-action.fill {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #ffffff;
+    }
+    .btn-action.fill:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary-light);
+    }
+
+    .full {
+      width: 100%;
+      display: flex;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Welcome / Hero Page */
+    .hero-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 80px);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      color: #ffffff;
+      padding: 80px 40px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(18, 33, 29, 0.25);
+      border: 1px solid rgba(197, 168, 128, 0.25);
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-decorative-border {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      border: 1px solid rgba(197, 168, 128, 0.25);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .hero-decorative-border::before {
+      content: '';
+      position: absolute;
+      top: 5px; left: 5px; right: 5px; bottom: 5px;
+      border: 1.5px solid rgba(197, 168, 128, 0.4);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+    .botanical-header-icon {
+      margin-bottom: 24px;
+      animation: fadeInDown 1.2s ease;
+    }
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: var(--color-accent-light);
+      margin-bottom: 16px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+    .hero-script {
+      font-family: var(--font-cursive);
+      font-size: 78px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--color-accent-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      animation: zoomIn 1.5s ease;
+    }
+    .hero-date-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-divider {
+      height: 1px;
+      width: 40px;
+      background: var(--color-accent);
+      opacity: 0.6;
+    }
+    .hero-date {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--color-accent-light);
+      font-weight: 500;
+    }
+    
+    .countdown-banner {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      background: rgba(197, 168, 128, 0.2);
+      border: 1px solid rgba(197, 168, 128, 0.3);
+      padding: 8px 24px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 40px;
+      animation: pulse 2.5s infinite;
+    }
+    
+    .hero-btn {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-radius: 20px;
+    }
+
+    /* Forms */
+    .luxury-form-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-premium);
+      border: var(--border-gold);
+    }
+    .form-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    .form-title {
+      font-size: 32px;
+      color: var(--color-primary);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .form-subtitle {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    
+    .floating-input-wrap {
+      position: relative;
+      margin-bottom: 30px;
+    }
+    .floating-input-wrap input {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--color-accent-light);
+      background: var(--bg-vintage);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      box-sizing: border-box;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+    .floating-input-wrap input:focus {
+      border-color: var(--color-accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.15);
+    }
+    .floating-input-wrap label {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+      background: transparent;
+    }
+    .floating-input-wrap input:focus ~ label,
+    .floating-input-wrap input:not(:placeholder-shown) ~ label {
+      top: 0;
+      transform: translateY(-50%) scale(0.85);
+      background: var(--bg-card);
+      padding: 0 8px;
+      left: 14px;
+      color: var(--color-accent-dark);
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+
+    /* Memory Capture / Booth */
+    .navigation-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .user-badge {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      background: rgba(197, 168, 128, 0.15);
+      border: 1px solid rgba(197, 168, 128, 0.3);
+      padding: 6px 16px;
+      border-radius: 15px;
+      color: var(--color-primary-light);
+    }
+    
+    .memory-grid-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+    
+    .frame-column {
+      display: flex;
+      flex-direction: column;
+    }
+    .frameWrap {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto 25px;
+    }
+    .frame-shadow-box {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(30, 53, 47, 0.08);
+      border: var(--border-gold);
+      position: relative;
+      background: #fff;
+    }
+    .frameImg {
+      width: 100%;
+      display: block;
+      z-index: 1;
+      position: relative;
+      pointer-events: none;
+    }
+    .photo {
+      position: absolute;
+      top: 32.8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72.7%;
+      height: 47.5%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-vintage);
+      z-index: 3;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      opacity: 0.65;
+      font-size: 12px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      text-align: center;
+      padding: 20px;
+      gap: 8px;
+    }
+    .placeholder-icon {
+      color: var(--color-accent-dark);
+      opacity: 0.8;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* Voice Recorder Styles */
+    .recorder-column {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .recorder-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow-premium);
+      border: var(--border-gold);
+    }
+    .recorder-title {
+      font-size: 24px;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .recorder-subtitle {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    .recording-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+    .record-pulse-wrapper {
+      position: relative;
+      width: 80px;
+      height: 80px;
+    }
+    
+    .btn-record {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: none;
+      background: var(--color-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(30, 53, 47, 0.15);
+      transition: var(--transition-smooth);
+      position: relative;
+      z-index: 5;
+    }
+    .btn-record:focus {
+      outline: none;
+    }
+    .btn-record svg {
+      width: 32px;
+      height: 32px;
+      transition: var(--transition-smooth);
+    }
+    
+    /* Hover state for record button */
+    .btn-record.idle:hover {
+      background: var(--color-accent);
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(197, 168, 128, 0.3);
+    }
+
+    /* Pulsing recording animation */
+    .pulse-ring {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 50%;
+      background: rgba(197, 168, 128, 0.4);
+      z-index: 1;
+      opacity: 0;
+      transform: scale(1);
+    }
+    .btn-record.recording {
+      background: #d9534f;
+      animation: recordGlow 1.5s infinite alternate;
+    }
+    .btn-record.recording ~ .pulse-ring {
+      animation: pulseWave 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    
+    .btn-record.recorded {
+      background: var(--color-accent-dark);
+      cursor: default;
+    }
+
+    .record-info {
+      text-align: center;
+    }
+    .record-status {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-primary-light);
+      margin-bottom: 6px;
+    }
+    .record-timer {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .btn-redo {
+      background: transparent;
+      border: 1px solid rgba(217, 83, 79, 0.35);
+      color: #d9534f;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-smooth);
+    }
+    .btn-redo:hover {
+      background: rgba(217, 83, 79, 0.05);
+      border-color: #d9534f;
+      transform: translateY(-1px);
+    }
+
+    .audio-wrap-container {
+      width: 100%;
+      margin-top: 15px;
+    }
+    
+    .btn-submit {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: auto;
+    }
+    .btn-icon-right {
+      transition: var(--transition-smooth);
+    }
+    .btn-submit:hover .btn-icon-right {
+      transform: translateX(4px);
+    }
+
+    /* Custom Audio Player */
+    .custom-player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-vintage);
+      border: 1px solid var(--color-accent-light);
+      padding: 10px 16px;
+      border-radius: 30px;
+      margin: 12px 0;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    .audio-btn {
+      background: var(--color-primary);
+      color: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      flex-shrink: 0;
+    }
+    .audio-btn:hover {
+      background: var(--color-accent);
+      transform: scale(1.05);
+    }
+    .audio-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+    .audio-progress-bar {
+      flex-grow: 1;
+      height: 6px;
+      background: rgba(30, 53, 47, 0.08);
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+    .audio-progress-fill {
+      height: 100%;
+      background: var(--color-accent-dark);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+    .audio-time {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      min-width: 65px;
+      text-align: right;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* Gallery / Timeline Page */
+    .timeline-header-wrap {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .timeline-title-script {
+      font-family: var(--font-cursive);
+      font-size: 78px;
+      color: var(--color-primary);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .timeline-subtitle {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--color-accent-dark);
+      font-weight: 500;
+    }
+    .timeline-divider-flower {
+      font-size: 14px;
+      color: var(--color-accent);
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    .timelineGrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-top: 20px;
+      margin-bottom: 45px;
+    }
+    
+    .empty-timeline {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 40px;
+      background: var(--bg-card);
+      border-radius: 24px;
+      border: var(--border-gold);
+      box-shadow: var(--shadow-premium);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+    .empty-timeline h3 {
+      font-size: 20px;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+    .empty-timeline p {
+      margin-top: 8px;
+    }
+    
+    /* Memory Polaroid Card */
+    .card {
+      background: var(--bg-card);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-premium);
+      border: 1px solid rgba(197, 168, 128, 0.18);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-active);
+      border-color: rgba(197, 168, 128, 0.4);
+    }
+    .card-img-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 168, 128, 0.15);
+      position: relative;
+      aspect-ratio: 2 / 3;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 16px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(197, 168, 128, 0.2);
+      padding-bottom: 8px;
+    }
+    .card-by {
+      font-size: 16px;
+      color: var(--color-primary);
+      font-style: italic;
+    }
+    .card-by strong {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-style: normal;
+      color: var(--text-dark);
+    }
+    .card-date {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .no-audio-text {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 10px 16px;
+      border-radius: 20px;
+      background: rgba(30, 53, 47, 0.03);
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+      gap: 10px;
+    }
+    
+    .action-btn {
+      background: transparent;
+      border: 1px solid rgba(197, 168, 128, 0.3);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition-smooth);
+    }
+    .action-btn svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+    }
+    
+    .like-btn:hover {
+      border-color: #d9534f;
+      color: #d9534f;
+      background: rgba(217, 83, 79, 0.04);
+    }
+    .like-btn:hover svg {
+      color: #d9534f;
+      fill: #d9534f;
+    }
+    .like-btn svg {
+      fill: transparent;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    
+    .download-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: rgba(30, 53, 47, 0.04);
+    }
+    .download-btn:hover svg {
+      color: var(--color-primary);
+    }
+
+    .delete-btn {
+      border-color: #d9534f;
+      color: #d9534f;
+    }
+    .delete-btn:hover {
+      background: rgba(217, 83, 79, 0.05);
+      border-color: #d9534f;
+      color: #d9534f;
+    }
+    .delete-btn:hover svg {
+      color: #d9534f;
+    }
+
+
+    .timeline-actions {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    /* Footer */
+    .footerLove {
+      text-align: center;
+      margin: 40px 0 20px;
+      border-top: 1px solid rgba(197, 168, 128, 0.2);
+      padding-top: 40px;
+    }
+    .footer-script {
+      font-family: var(--font-cursive);
+      font-size: 38px;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+    .footer-note {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* Keyframes for Animations */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.4); }
+      70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(197, 168, 128, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 168, 128, 0); }
+    }
+    @keyframes recordGlow {
+      0% { box-shadow: 0 5px 15px rgba(217, 83, 79, 0.4); }
+      100% { box-shadow: 0 8px 30px rgba(217, 83, 79, 0.8); }
+    }
+    @keyframes pulseWave {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); color: #d9534f; fill: #d9534f; }
+      100% { transform: scale(1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Responsive Grid fixes */
+    @media (max-width: 900px) {
+      .memory-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .wrap {
+        padding: 0 10px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .page {
+        padding: 20px 16px;
+      }
+      .hero-card {
+        padding: 50px 20px;
+      }
+      .hero-script {
+        font-size: 54px;
+      }
+      .timeline-title-script {
+        font-size: 54px;
+      }
+      .timelineGrid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .luxury-form-card {
+        padding: 30px 20px;
+      }
+      .floating-input-wrap label {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Particle Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Custom Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Welcome Page -->
+  <div id="welcome" class="page active">
+    <div class="wrap hero-container">
+      <div class="hero-card">
+        <div class="hero-decorative-border"></div>
+        <div class="botanical-header-icon">
+          <svg viewBox="0 0 100 30" width="120" height="36" fill="var(--color-accent)">
+            <path d="M50,15 C45,15 35,8 30,12 C25,16 20,8 10,12 C0,16 5,20 15,18 C25,16 30,22 35,18 C40,14 45,15 50,15 Z" opacity="0.85"/>
+            <path d="M50,15 C55,15 65,8 70,12 C75,16 80,8 90,12 C100,16 95,20 85,18 C75,16 70,22 65,18 C60,14 55,15 50,15 Z" opacity="0.85"/>
+            <circle cx="50" cy="15" r="3"/>
+          </svg>
+        </div>
+        <div class="hero-subtitle">The Wedding of</div>
+        <h1 class="hero-script">Alvira & Agus</h1>
+        
+        <div class="hero-date-box">
+          <div class="hero-divider"></div>
+          <p class="hero-date">Sabtu, 30 Mei 2026</p>
+          <div class="hero-divider"></div>
+        </div>
+        
+        <!-- Interactive countdown dynamic banner -->
+        <div id="countdown-banner" class="countdown-banner">Loading...</div>
+        
+        <div style="width:100%;">
+          <button class="btn btn-luxury hero-btn" onclick="show('form')">
+            <span class="btn-shine"></span>
+            Buka Buku Memori
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guest Form Page -->
+  <div id="form" class="page">
+    <div class="wrap card-container-small">
+      <button class="btn btn-back" onclick="show('welcome')">
+        <svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:middle; margin-right:4px;"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Kembali
+      </button>
+      
+      <div class="luxury-form-card">
+        <div class="form-header">
+          <h2 class="form-title">Nama Tamu</h2>
+          <p class="form-subtitle">Silakan isi nama Anda untuk masuk ke dalam Buku Memori Pernikahan</p>
+        </div>
+        
+        <div class="form-group">
+          <div class="floating-input-wrap">
+            <input id="username" type="text" required placeholder=" " autocomplete="off">
+            <label for="username">Nama Anda</label>
+          </div>
+        </div>
+        
+        <button class="btn btn-luxury fill full" onclick="saveNameAndContinue()">
+          Lanjutkan
+          <svg viewBox="0 0 24 24" width="18" height="18" class="btn-icon-right"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Memory Booth Page -->
+  <div id="memory" class="page">
+    <div class="wrap card-container-large">
+      <div class="navigation-row">
+        <button class="btn btn-back" onclick="show('form')">
+          <svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:middle; margin-right:4px;"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          Kembali
+        </button>
+        <div id="user-badge" class="user-badge">Buku Memori: <strong id="user-badge-name">Guest</strong></div>
+      </div>
+      
+      <div class="memory-grid-layout">
+        <!-- Frame Booth Column -->
+        <div class="frame-column">
+          <div class="frameWrap">
+            <div class="frame-shadow-box">
+              <img id="frameSource" src="frame.png" class="frameImg">
+              <div id="preview" class="photo">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" width="48" height="48" class="placeholder-icon">
+                    <path fill="currentColor" d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                  </svg>
+                  <span>Letakkan Momen Indah Anda Disini</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <input id="gallery" type="file" accept="image/*" class="hidden">
+          <input id="camera" type="file" accept="image/*" capture="environment" class="hidden">
+
+          <div class="button-row">
+            <button class="btn btn-action" onclick="gallery.click()">
+              <svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+              Pilih Galeri
+            </button>
+            <button class="btn btn-action fill" onclick="camera.click()">
+              <svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+              Ambil Foto
+            </button>
+          </div>
+        </div>
+        
+        <!-- Voice Recorder & Action Column -->
+        <div class="recorder-column">
+          <div class="recorder-card">
+            <h3 class="recorder-title">Pesan Suara Anda</h3>
+            <p class="recorder-subtitle">Bagikan ucapan selamat secara hangat dengan merekam suara Anda langsung</p>
+            
+            <div class="recording-container">
+              <div class="record-pulse-wrapper">
+                <button id="record-trigger" class="btn-record idle" onclick="handleRecordClick()">
+                  <div class="pulse-ring"></div>
+                  <!-- Dynamic SVG updated by State Engine -->
+                  <svg class="mic-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+                </button>
+              </div>
+              
+              <div class="record-info">
+                <div id="record-status" class="record-status">Ketuk mikrofon untuk merekam ucapan</div>
+                <div id="timer" class="record-timer">00:00</div>
+              </div>
+              
+              <div class="record-redo-wrapper">
+                <button id="record-redo-btn" class="btn-redo hidden" onclick="resetRecording()">
+                  <svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:middle; margin-right:4px;"><path fill="currentColor" d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                  Ulangi Merekam
+                </button>
+              </div>
+            </div>
+            
+            <div id="audioWrap" class="audio-wrap-container"></div>
+          </div>
+          
+          <button id="submit-btn" class="btn btn-luxury btn-submit full" onclick="submitGuest()">
+            Kirim Buku Memori
+            <svg viewBox="0 0 24 24" width="18" height="18" class="btn-icon-right"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline Gallery Page -->
+  <div id="timeline" class="page">
+    <div class="wrap card-container-large">
+      <button class="btn btn-back" onclick="show('memory')">
+        <svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:middle; margin-right:4px;"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Kembali
+      </button>
+
+      <div class="timeline-header-wrap">
+        <h2 class="timeline-title-script">Wedding Memories</h2>
+        <div class="timeline-subtitle">Terima Kasih Atas Kehadiran & Doa Anda</div>
+        <div class="timeline-divider-flower">✦ ✿ ✦</div>
+      </div>
+
+      <div id="timelineGrid" class="timelineGrid"></div>
+
+      <div class="timeline-actions">
+        <button class="btn btn-luxury fill" onclick="show('memory')">
+          <svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Tulis Memori Baru
+        </button>
+      </div>
+
+      <div class="footerLove">
+        <div class="footer-script">Alvira & Agus</div>
+        <div class="footer-note">30 Mei 2026 • Kebahagiaan Abadi</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Engine -->
+  <script>
+    let mediaRecorder, chunks = [], voiceURL = "", seconds = 0, recordTimer;
+    let memories = [];
+    let croppedPhoto = "";
+    let recordingState = 'idle'; // 'idle', 'recording', 'recorded'
+    let currentPlayingAudio = null;
+    let currentPlayingBtn = null;
+
+    // Admin Mode & Cloud Database Configuration
+    const CLOUD_URL = "https://kvdb.io/S5p29HwKe4X3B81rE9tQ1a/alvira_agus_memories";
+    let isAdmin = window.location.hash === "#admin";
+
+    // Dynamic hashchange listener to switch Admin Mode dynamically
+    window.onhashchange = function() {
+      isAdmin = window.location.hash === "#admin";
+      renderTimeline();
+      if (isAdmin) {
+        showToast("Mode Admin Aktif! Anda dapat menghapus pesan.");
+      }
+    };
+
+    // Load from Cloud Database
+    async function syncFromCloud() {
+      try {
+        const response = await fetch(CLOUD_URL);
+        if (response.ok) {
+          const cloudData = await response.json();
+          if (Array.isArray(cloudData)) {
+            memories = cloudData;
+            localStorage.setItem("wedding_memories", JSON.stringify(memories));
+            renderTimeline();
+            console.log("Memories successfully synced from cloud database.");
+          }
+        }
+      } catch (err) {
+        console.warn("Cloud sync offline or bucket empty:", err);
+      }
+    }
+
+    // Save/Sync back to Cloud Database
+    async function syncToCloud() {
+      try {
+        const response = await fetch(CLOUD_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(memories)
+        });
+        if (response.ok) {
+          console.log("Memories successfully backed up to cloud database.");
+        }
+      } catch (err) {
+        console.warn("Could not sync to cloud (offline):", err);
+      }
+    }
+
+    // Admin Deletion Function
+    function deleteCard(id) {
+      if (!isAdmin) return;
+      if (confirm("Apakah Anda yakin ingin menghapus memori ini dari database pernikahan?")) {
+        memories = memories.filter(m => m.id !== id);
+        localStorage.setItem("wedding_memories", JSON.stringify(memories));
+        renderTimeline();
+        syncToCloud();
+        showToast("Memori berhasil dihapus!");
+      }
+    }
+
+
+    // SVG Icon Tokens
+    const playIcon = `<svg viewBox="0 0 24 24" class="play-svg" width="16" height="16"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>`;
+    const pauseIcon = `<svg viewBox="0 0 24 24" class="pause-svg" width="16" height="16"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+
+    // Page Navigator
+    function show(id) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => {
+        p.classList.remove('active');
+        p.style.display = 'none';
+      });
+      
+      const activePage = document.getElementById(id);
+      activePage.style.display = 'block';
+      
+      // Delay briefly to allow the CSS transitions to hook in
+      setTimeout(() => {
+        activePage.classList.add('active');
+      }, 30);
+
+      // Trigger automatic welcome countdown rendering
+      if (id === 'welcome') {
+        initWelcomePage();
+      }
+    }
+
+    // Attach File Listeners
+    gallery.onchange = handleImage;
+    camera.onchange = handleImage;
+
+    // Crop Image cover centered (exactly 872x855 canvas dimension)
+    function cropCover(img) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 872;
+      canvas.height = 855;
+      const ctx = canvas.getContext("2d");
+
+      const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+      const nw = img.width * scale;
+      const nh = img.height * scale;
+      const x = (canvas.width - nw) / 2;
+      const y = (canvas.height - nh) / 2;
+
+      ctx.drawImage(img, x, y, nw, nh);
+      return canvas.toDataURL("image/jpeg", 0.6);
+    }
+
+    function handleImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      showToast("Sedang memuat foto...");
+      const reader = new FileReader();
+
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          croppedPhoto = cropCover(img);
+          preview.innerHTML = `<img id="currentPhoto" src="${croppedPhoto}" alt="Preview Foto">`;
+          showToast("Foto berhasil dimuat & disesuaikan!");
+        };
+        img.src = ev.target.result;
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    // Interactive Floating Toast Notifications
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerText = message;
+      container.appendChild(toast);
+      
+      setTimeout(() => toast.classList.add("show"), 10);
+      
+      setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    // Welcome Page Live Countdown
+    function initWelcomePage() {
+      const countdownBanner = document.getElementById("countdown-banner");
+      const weddingDate = new Date("2026-05-30T08:00:00+07:00");
+      const now = new Date();
+      const timeDiff = weddingDate - now;
+      const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+      
+      if (daysDiff > 0) {
+        countdownBanner.innerText = `${daysDiff} HARI LAGI MENUJU HARI BAHAGIA`;
+      } else if (daysDiff === 0) {
+        countdownBanner.innerText = `HARI INI ADALAH HARI BAHAGIA!`;
+      } else {
+        countdownBanner.innerText = `TELAH DISELENGGARAKAN PADA 30 MEI 2026`;
+      }
+    }
+
+    // Name Saver Navigation Flow
+    function saveNameAndContinue() {
+      const nameInput = document.getElementById("username");
+      const guestName = nameInput.value.trim();
+      
+      if (!guestName) {
+        showToast("Silakan isi nama Anda terlebih dahulu.");
+        nameInput.focus();
+        return;
+      }
+      
+      localStorage.setItem("guest_name", guestName);
+      document.getElementById("user-badge-name").innerText = guestName;
+      show('memory');
+    }
+
+    // Voice Recorder State Machine Engine
+    function handleRecordClick() {
+      if (recordingState === 'idle') {
+        startRec();
+      } else if (recordingState === 'recording') {
+        stopRec();
+      }
+    }
+
+    function updateTimer() {
+      seconds++;
+      timer.innerText = "00:" + String(seconds).padStart(2, '0');
+      if (seconds >= 30) {
+        stopRec();
+      }
+    }
+
+    async function startRec() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        chunks = [];
+
+        mediaRecorder.ondataavailable = e => chunks.push(e.data);
+
+        mediaRecorder.onstop = () => {
+          clearInterval(recordTimer);
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          voiceURL = URL.createObjectURL(blob);
+          
+          recordingState = 'recorded';
+          updateRecordingUI();
+          showToast("Ucapan suara berhasil direkam!");
+        };
+
+        mediaRecorder.start();
+        seconds = 0;
+        timer.innerText = "00:00";
+        recordTimer = setInterval(updateTimer, 1000);
+        
+        recordingState = 'recording';
+        updateRecordingUI();
+        showToast("Mulai merekam... (Maksimal 30 detik)");
+      } catch (err) {
+        console.error("Microphone access blocked: ", err);
+        showToast("Gagal mengakses mikrofon. Pastikan izin telah diberikan.");
+      }
+    }
+
+    function stopRec() {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+      }
+    }
+
+    function resetRecording() {
+      // Pause active recorded preview if playing
+      if (currentPlayingAudio) {
+        currentPlayingAudio.pause();
+        currentPlayingAudio = null;
+      }
+      
+      voiceURL = "";
+      seconds = 0;
+      timer.innerText = "00:00";
+      clearInterval(recordTimer);
+      recordingState = 'idle';
+      updateRecordingUI();
+      showToast("Perekaman diulang.");
+    }
+
+    function updateRecordingUI() {
+      const triggerBtn = document.getElementById("record-trigger");
+      const recordStatus = document.getElementById("record-status");
+      const redoBtn = document.getElementById("record-redo-btn");
+      const audioWrap = document.getElementById("audioWrap");
+      
+      if (recordingState === 'idle') {
+        triggerBtn.className = "btn-record idle";
+        triggerBtn.innerHTML = `<div class="pulse-ring"></div><svg class="mic-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>`;
+        recordStatus.innerText = "Ketuk mikrofon untuk merekam ucapan";
+        redoBtn.classList.add("hidden");
+        audioWrap.innerHTML = "";
+        timer.style.color = "var(--text-muted)";
+      } else if (recordingState === 'recording') {
+        triggerBtn.className = "btn-record recording";
+        triggerBtn.innerHTML = `<div class="pulse-ring"></div><svg class="stop-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19h12V5H6v14z"/></svg>`;
+        recordStatus.innerText = "Sedang merekam ucapan Anda...";
+        redoBtn.classList.add("hidden");
+        audioWrap.innerHTML = "";
+        timer.style.color = "#d9534f";
+      } else if (recordingState === 'recorded') {
+        triggerBtn.className = "btn-record recorded";
+        triggerBtn.innerHTML = `<svg class="check-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+        recordStatus.innerText = "Ucapan Anda berhasil direkam!";
+        redoBtn.classList.remove("hidden");
+        timer.style.color = "var(--color-accent-dark)";
+        
+        // Render custom gold/olive micro player
+        audioWrap.innerHTML = `
+          <div class="custom-player" id="memory-audio-player">
+            <button class="audio-btn" type="button" onclick="togglePlay(this, '${voiceURL}')">
+              ${playIcon}
+            </button>
+            <div class="audio-progress-bar" onclick="seekAudio(event, this)">
+              <div class="audio-progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="audio-time">0:00</span>
+          </div>
+        `;
+      }
+    }
+
+    // Custom HTML5 Audio Player Controller Engine
+    function formatTime(secs) {
+      if (isNaN(secs) || !isFinite(secs)) return "0:00";
+      const m = Math.floor(secs / 60);
+      const s = Math.floor(secs % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function togglePlay(btn, audioSrc) {
+      const player = btn.closest('.custom-player') || btn.closest('.card');
+      let audioEl = player.querySelector('audio');
+      
+      if (!audioEl) {
+        audioEl = new Audio(audioSrc);
+        player.appendChild(audioEl);
+        
+        audioEl.ontimeupdate = () => {
+          const pct = (audioEl.currentTime / audioEl.duration) * 100 || 0;
+          const fill = player.querySelector('.audio-progress-fill');
+          if (fill) fill.style.width = `${pct}%`;
+          
+          const time = player.querySelector('.audio-time');
+          if (time) time.innerText = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+        };
+        
+        audioEl.onloadedmetadata = () => {
+          const time = player.querySelector('.audio-time');
+          if (time) time.innerText = `0:00 / ${formatTime(audioEl.duration)}`;
+        };
+
+        audioEl.onended = () => {
+          btn.innerHTML = playIcon;
+          const fill = player.querySelector('.audio-progress-fill');
+          if (fill) fill.style.width = '0%';
+          currentPlayingAudio = null;
+          currentPlayingBtn = null;
+        };
+      }
+
+      // Stop previous active audio player globally
+      if (currentPlayingAudio && currentPlayingAudio !== audioEl) {
+        currentPlayingAudio.pause();
+        if (currentPlayingBtn) {
+          currentPlayingBtn.innerHTML = playIcon;
+        }
+      }
+
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          btn.innerHTML = pauseIcon;
+          currentPlayingAudio = audioEl;
+          currentPlayingBtn = btn;
+        }).catch(err => {
+          console.warn("Playback interrupted: ", err);
+        });
+      } else {
+        audioEl.pause();
+        btn.innerHTML = playIcon;
+        currentPlayingAudio = null;
+        currentPlayingBtn = null;
+      }
+    }
+
+    // Handles progress clicking/seeking
+    function seekAudio(event, barEl) {
+      const player = barEl.closest('.custom-player') || barEl.closest('.card');
+      const audioEl = player.querySelector('audio');
+      if (!audioEl || !audioEl.duration) return;
+      
+      const rect = barEl.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+      audioEl.currentTime = pct * audioEl.duration;
+    }
+
+    // Submit Guest Entry
+    function submitGuest() {
+      const photo = document.getElementById("currentPhoto");
+      if (!photo) {
+        showToast("Silakan unggah foto Anda terlebih dahulu.");
+        return;
+      }
+
+      const guestName = document.getElementById("username").value.trim() || "Tamu Undangan";
+      const frame = document.getElementById("frameSource");
+      
+      const submitBtn = document.getElementById("submit-btn");
+      const origBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="spinner"></span> Mengirim...`;
+
+      // Render composite in a brief setTimeout to display the spinner gracefully
+      setTimeout(() => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1200;
+          canvas.height = 1800;
+          const ctx = canvas.getContext("2d");
+
+          // Standard wedding composition coordinates
+          ctx.drawImage(frame, 0, 0, 1200, 1800);
+          ctx.drawImage(photo, 164, 590, 872, 855);
+
+          const finalImage = canvas.toDataURL("image/jpeg", 0.6);
+
+          const newMemory = {
+            id: 'mem_' + Date.now(),
+            img: finalImage,
+            audio: voiceURL,
+            name: guestName,
+            likes: 0,
+            date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+          };
+
+          memories.unshift(newMemory);
+          
+          // Save in localStorage for persistent showcase
+          localStorage.setItem("wedding_memories", JSON.stringify(memories));
+
+          // Sync to shared cloud database in the background
+          syncToCloud();
+
+          // Launch visual celebrative confetti
+          launchConfetti();
+          showToast("Memori berharga Anda berhasil dikirim!");
+
+          // Rerender
+          renderTimeline();
+          
+          // Reset form fields
+          resetCaptureForm();
+
+          // Move page
+          show('timeline');
+        } catch (err) {
+          console.error("Canvas draw failure: ", err);
+          showToast("Gagal memproses memori. Silakan coba lagi.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origBtnText;
+        }
+      }, 200);
+    }
+
+    function resetCaptureForm() {
+      croppedPhoto = "";
+      preview.innerHTML = `
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24" width="48" height="48" class="placeholder-icon">
+            <path fill="currentColor" d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+          </svg>
+          <span>Letakkan Momen Indah Anda Disini</span>
+        </div>
+      `;
+      document.getElementById("gallery").value = "";
+      document.getElementById("camera").value = "";
+      resetRecording();
+    }
+
+    // Render cards list in grid
+    function renderTimeline() {
+      const grid = document.getElementById("timelineGrid");
+      grid.innerHTML = "";
+      
+      if (memories.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-timeline">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="var(--color-accent-dark)" style="opacity:0.6; margin-bottom:14px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <h3>Belum Ada Memori yang Dibagikan</h3>
+            <p>Jadilah yang pertama untuk meninggalkan pesan dan foto terbaik Anda!</p>
+          </div>
+        `;
+        return;
+      }
+
+      memories.forEach(m => {
+        const hasAudio = m.audio && m.audio !== "";
+        let audioHTML = "";
+        
+        if (hasAudio) {
+          audioHTML = `
+            <div class="custom-player">
+              <button class="audio-btn" type="button" onclick="togglePlay(this, '${m.audio}')">
+                ${playIcon}
+              </button>
+              <div class="audio-progress-bar" onclick="seekAudio(event, this)">
+                <div class="audio-progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="audio-time">0:00</span>
+            </div>
+          `;
+        } else {
+          audioHTML = `
+            <div class="no-audio-text">
+              <svg viewBox="0 0 24 24" width="12" height="12" style="vertical-align:middle; margin-right:4px;"><path fill="currentColor" d="M4.34 2.93L2.93 4.34 7.29 8.7 3 13h4v4h4v-2.73l5.3 5.3 1.41-1.41L4.34 2.93zM9 15H5v-2.73l2.73-2.73L9 10.73V15zm8.17-5.17l-4.17-4.17V5h-2.17l2.17 2.17L17.17 9.83zM19 13h-2v4.83l2 2V13z"/></svg>
+              Tanpa ucapan suara
+            </div>
+          `;
+        }
+
+        // Render admin deletion trigger button if authorized
+        let deleteBtnHTML = "";
+        if (isAdmin) {
+          deleteBtnHTML = `
+            <button class="action-btn delete-btn" onclick="deleteCard('${m.id}')" title="Hapus Ucapan (Admin)">
+              <svg viewBox="0 0 24 24" style="width:14px; height:14px;"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              Hapus
+            </button>
+          `;
+        }
+
+        grid.innerHTML += `
+          <div class="card" id="${m.id}">
+            <div class="card-img-wrap">
+              <img src="${m.img}" loading="lazy" alt="Wedding Polaroid Frame">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-by">Oleh <strong>${m.name}</strong></span>
+                <span class="card-date">${m.date || ''}</span>
+              </div>
+              
+              ${audioHTML}
+              
+              <div class="card-actions">
+                <button class="action-btn like-btn" onclick="likeCard('${m.id}', this)">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  <span class="like-count">${m.likes || 0}</span>
+                </button>
+                
+                ${deleteBtnHTML}
+                
+                <button class="action-btn download-btn" onclick="downloadPhoto('${m.img}')">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                  Unduh
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Download compiled image
+    function downloadPhoto(imgSrc) {
+      showToast("Memulai unduhan foto...");
+      const link = document.createElement("a");
+      link.href = imgSrc;
+      link.download = `wedding-memory-${Date.now()}.png`;
+      link.click();
+    }
+
+    // Likes Controller with animations
+    function likeCard(id, btn) {
+      const index = memories.findIndex(m => m.id === id);
+      if (index !== -1) {
+        memories[index].likes = (memories[index].likes || 0) + 1;
+        localStorage.setItem("wedding_memories", JSON.stringify(memories));
+        
+        const svg = btn.querySelector('svg');
+        svg.classList.add('heart-pop');
+        setTimeout(() => svg.classList.remove('heart-pop'), 450);
+        
+        btn.querySelector('.like-count').innerText = memories[index].likes;
+        showToast("Terima kasih atas sukanya! ❤");
+        
+        // Sync like to cloud database
+        syncToCloud();
+      }
+    }
+
+    // Custom Canvas Confetti Emitter Engine (Pure Javascript, Zero External Dependencies)
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      
+      let particles = [];
+      const colors = ["#c5a880", "#e6dac6", "#1e352f", "#2c4740", "#a88a62"];
+      
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 5 + 4,
+          d: Math.random() * canvas.height,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10 - 5,
+          tiltAngleIncremental: Math.random() * 0.05 + 0.02,
+          tiltAngle: 0
+        });
+      }
+      
+      let animationFrame;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        
+        particles.forEach((p, idx) => {
+          p.tiltAngle += p.tiltAngleIncremental;
+          p.y += (Math.cos(p.d) + 3 + p.r / 2) / 1.8;
+          p.x += Math.sin(p.tiltAngle) * 1.5;
+          p.tilt = Math.sin(p.tiltAngle - idx / 3) * 12;
+          
+          if (p.y <= canvas.height) {
+            active = true;
+          }
+          
+          ctx.beginPath();
+          ctx.lineWidth = p.r;
+          ctx.strokeStyle = p.color;
+          ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+          ctx.stroke();
+        });
+        
+        if (active) {
+          animationFrame = requestAnimationFrame(draw);
+        } else {
+          cancelAnimationFrame(animationFrame);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      
+      // Auto resize listener support
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      draw();
+    }
+
+    // App Initialization Engine
+    window.onload = function() {
+      // 1. Initial Countdown Rendering
+      initWelcomePage();
+
+      // 2. LocalStorage Guest Checking
+      const savedName = localStorage.getItem("guest_name");
+      if (savedName) {
+        document.getElementById("username").value = savedName;
+        document.getElementById("user-badge-name").innerText = savedName;
+      }
+      
+      // 3. LocalStorage Memory Caches Load
+      const savedMemories = localStorage.getItem("wedding_memories");
+      if (savedMemories) {
+        try {
+          memories = JSON.parse(savedMemories);
+        } catch (e) {
+          console.error("Cache corrupted: ", e);
+          memories = [];
+        }
+      }
+      
+      // 4. Render Gallery Cards
+      renderTimeline();
+
+      // 5. Fetch Latest Global Memories from Cloud Database
+      syncFromCloud();
+    };
+  </script>
+</body>
+</html>
