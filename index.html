@@ -1284,7 +1284,7 @@
       }
     };
 
-    // Load from Cloud Database
+    // Load from Cloud Database (Auto-initialize if 404/New)
     async function syncFromCloud() {
       try {
         const response = await fetch(CLOUD_URL);
@@ -1296,6 +1296,9 @@
             renderTimeline();
             console.log("Memories successfully synced from cloud database.");
           }
+        } else if (response.status === 404) {
+          console.log("Cloud database empty/new, initializing...");
+          syncToCloud();
         }
       } catch (err) {
         console.warn("Cloud sync offline or bucket empty:", err);
@@ -1320,10 +1323,24 @@
       }
     }
 
-    // Admin Deletion Function
+    // Smart Deletion Function (Allows owners to delete instantly, others require PIN)
     function deleteCard(id) {
-      if (!isAdmin) return;
-      if (confirm("Apakah Anda yakin ingin menghapus memori ini dari database pernikahan?")) {
+      const myCreated = JSON.parse(localStorage.getItem("my_created_memories") || "[]");
+      const isOwner = myCreated.includes(id);
+      
+      let canDelete = false;
+      if (isOwner || isAdmin) {
+        canDelete = confirm("Apakah Anda yakin ingin menghapus memori ini?");
+      } else {
+        const pin = prompt("Masukkan PIN");
+        if (pin === "2026") {
+          canDelete = true;
+        } else if (pin !== null) {
+          showToast("PIN Moderasi salah!");
+        }
+      }
+
+      if (canDelete) {
         memories = memories.filter(m => m.id !== id);
         localStorage.setItem("wedding_memories", JSON.stringify(memories));
         renderTimeline();
@@ -1331,6 +1348,7 @@
         showToast("Memori berhasil dihapus!");
       }
     }
+
 
 
     // SVG Icon Tokens
@@ -1681,6 +1699,11 @@
           // Save in localStorage for persistent showcase
           localStorage.setItem("wedding_memories", JSON.stringify(memories));
 
+          // Keep track of memories submitted from this specific device
+          let myCreated = JSON.parse(localStorage.getItem("my_created_memories") || "[]");
+          myCreated.push(newMemory.id);
+          localStorage.setItem("my_created_memories", JSON.stringify(myCreated));
+
           // Sync to shared cloud database in the background
           syncToCloud();
 
@@ -1762,16 +1785,13 @@
           `;
         }
 
-        // Render admin deletion trigger button if authorized
-        let deleteBtnHTML = "";
-        if (isAdmin) {
-          deleteBtnHTML = `
-            <button class="action-btn delete-btn" onclick="deleteCard('${m.id}')" title="Hapus Ucapan (Admin)">
-              <svg viewBox="0 0 24 24" style="width:14px; height:14px;"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-              Hapus
-            </button>
-          `;
-        }
+        // Render deletion trigger button (owners can delete instantly, others require a passcode)
+        let deleteBtnHTML = `
+          <button class="action-btn delete-btn" onclick="deleteCard('${m.id}')" title="Hapus Ucapan">
+            <svg viewBox="0 0 24 24" style="width:14px; height:14px;"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+            Hapus
+          </button>
+        `;
 
         grid.innerHTML += `
           <div class="card" id="${m.id}">
